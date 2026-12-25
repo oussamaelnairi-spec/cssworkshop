@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Updraft balloon festival</title>
+  <meta name="description" content="Updraft is a three-day hot-air balloon festival with dawn launches, tethered rides and a night glow.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS framework (Bootstrap) first, then our own styles so they can override it -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Reusable balloon drawing. Colours come from --main and --stripe in style.css -->
+  <svg class="svg-library" aria-hidden="true">
+    <defs>
+      <clipPath id="envelope">
+        <path d="M100 10C40 10 10 55 10 100c0 50 50 82 70 115h40c20-33 70-65 70-115 0-45-30-90-90-90Z"/>
+      </clipPath>
+    </defs>
+    <symbol id="balloon" viewBox="0 0 200 280">
+      <g clip-path="url(#envelope)">
+        <rect class="balloon-main" width="200" height="220"/>
+        <path class="balloon-stripe" d="M100 10C55 30 38 65 38 100c0 50 38 82 48 115h28c10-33 48-65 48-115 0-35-17-70-62-90Z"/>
+        <path class="balloon-main" d="M100 10C80 30 72 65 72 100c0 50 18 82 22 115h12c4-33 22-65 22-115 0-35-8-70-28-90Z"/>
+        <path class="balloon-shade" d="M125 0c35 50 35 130-15 220h90V0Z"/>
+      </g>
+      <path class="balloon-rope" d="M82 215l5 28M118 215l-5 28"/>
+      <rect class="balloon-basket" x="82" y="242" width="36" height="28" rx="5"/>
+      <rect class="balloon-rim" x="79" y="239" width="42" height="7" rx="3.5"/>
+    </symbol>
+  </svg>
+
+  <!-- ===== Header / navigation ===== -->
+  <header class="site-header">
+    <nav class="navbar navbar-expand" aria-label="Main">
+      <div class="container">
+        <a class="navbar-brand brand" href="#top">
+          <svg class="brand-mark" aria-hidden="true"><use href="#balloon"/></svg>
+          Updraft
+        </a>
+
+        <ul class="navbar-nav nav-links">
+          <li class="nav-item"><a class="nav-link" href="#features">What's on</a></li>
+          <li class="nav-item"><a class="nav-link" href="#visit">Plan your visit</a></li>
+          <li class="nav-item"><a class="btn btn-ink" href="mailto:hello@updraft.example">Contact us</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ===== Hero ===== -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="hero-date">11–13 June 2027, Tunisia touzer</p>
+          <h1>Three days of balloons over the meadow</h1>
+          <p class="hero-lead">Watch forty balloons lift off at sunrise, take a tethered ride, and stay for the night glow.</p>
+          <div class="hero-actions">
+            <a class="btn btn-lg btn-tomato" href="mailto:hello@updraft.example?subject=Reserve%20a%20place">Reserve a place</a>
+            <a class="btn btn-lg btn-outline-ink" href="#features">See what's on</a>
+          </div>
+        </div>
+
+        <svg class="hero-art" viewBox="0 0 520 500" role="img" aria-label="Three striped hot-air balloons rising into a blue sky">
+          <g class="cloud">
+            <path d="M20 330a28 28 0 0 1 30-28 40 40 0 0 1 74-8 32 32 0 0 1 46 36Z"/>
+            <path d="M360 90a22 22 0 0 1 24-22 34 34 0 0 1 62-6 27 27 0 0 1 40 28Z"/>
+          </g>
+          <use class="balloon-sun" href="#balloon" x="10" y="60" width="140" height="196"/>
+          <use class="balloon-tomato" href="#balloon" x="120" y="20" width="310" height="434"/>
+          <use class="balloon-navy" href="#balloon" x="405" y="235" width="110" height="154"/>
+        </svg>
+      </div>
+
+      <svg class="hills" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+        <path class="hill-far" d="M0 110C200 20 420 40 640 100s480 40 800-50v140H0Z"/>
+        <path class="hill-mid" d="M0 150c260-70 480-30 720 0s480 0 720-60v100H0Z"/>
+        <path class="hill-near" d="M0 170c300 40 560-30 840-20s420 40 600 10v40H0Z"/>
+      </svg>
+    </section>
+
+    <!-- ===== Features ===== -->
+    <section class="features" id="features">
+      <div class="container">
+        <h2>What's on</h2>
+        <p class="features-intro">Three ways to spend the weekend, all included with your festival ticket.</p>
+
+        <div class="feature-grid">
+          <article class="card feature-card">
+            <svg class="card-art art-dawn" viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <circle class="sun" cx="180" cy="190" r="90"/>
+              <use class="balloon-tomato" href="#balloon" x="50" y="50" width="76" height="106"/>
+              <use class="balloon-navy" href="#balloon" x="155" y="14" width="60" height="84"/>
+              <use class="balloon-sky" href="#balloon" x="246" y="42" width="84" height="118"/>
+              <path class="hill-mid" d="M0 175c90-30 200 10 360-15v40H0Z"/>
+            </svg>
+            <div class="card-body">
+              <h3 class="card-title">Dawn launch</h3>
+              <p class="card-text">The whole fleet inflates and lifts off together while the air is still. Bring a blanket and arrive early.</p>
+              <p class="card-time">Every day, 5:30 am</p>
+            </div>
+          </article>
+
+          <article class="card feature-card">
+            <svg class="card-art art-day" viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <path class="tether" d="M168 136L70 190M192 136l98 54"/>
+              <use class="balloon-sun" href="#balloon" x="126" y="4" width="108" height="151"/>
+              <path class="hill-mid" d="M0 180c120-20 240 10 360-8v28H0Z"/>
+            </svg>
+            <div class="card-body">
+              <h3 class="card-title">Tethered rides</h3>
+              <p class="card-text">Float up to tree height with a pilot while the balloon stays roped to the ground. Good for first-timers.</p>
+              <p class="card-time">Saturday and Sunday, 8–11 am</p>
+            </div>
+          </article>
+
+          <article class="card feature-card">
+            <svg class="card-art art-night" viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <g class="star">
+                <circle cx="40" cy="36" r="2"/><circle cx="118" cy="22" r="1.5"/><circle cx="196" cy="34" r="2"/>
+                <circle cx="262" cy="20" r="1.5"/><circle cx="328" cy="48" r="2"/>
+              </g>
+              <use class="balloon-glow" href="#balloon" x="28" y="62" width="88" height="123"/>
+              <use class="balloon-tomato" href="#balloon" x="126" y="44" width="104" height="146"/>
+              <use class="balloon-glow" href="#balloon" x="244" y="66" width="84" height="118"/>
+              <path class="ground-night" d="M0 182c120-8 240 6 360-4v22H0Z"/>
+            </svg>
+            <div class="card-body">
+              <h3 class="card-title">Night glow</h3>
+              <p class="card-text">After dark, the pilots fire their burners in time to live music and light the balloons from inside.</p>
+              <p class="card-time">Friday and Saturday, 9:30 pm</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer" id="visit">
+    <div class="container">
+      <div class="footer-columns">
+        <div>
+          <p class="footer-brand">Updraft</p>
+          <p>A weekend balloon festival for early risers and night owls.</p>
+        </div>
+        <div>
+          <h2>Plan your visit</h2>
+          <p>Gates open at 4:45 am.<br>Free parking beside the meadow.<br>Flights depend on the weather.</p>
+        </div>
+        <div>
+          <h2>Get in touch</h2>
+          <p><a href="mailto:hello@updraft.example">hello@updraft.example</a><br><a href="#top">Back to top</a></p>
+        </div>
+      </div>
+      <p class="footer-note">Updraft is a fictional event, made as a web design exercise.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
